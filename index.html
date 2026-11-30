@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH</title>
+<meta name="description" content="HUSH is a multiplayer horror game where you move with your arms and the monsters can hear you. Coming to Meta Quest and PC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a horror game's home, quiet and dark with one loud red
+   IDEA the game's own HUSH OS: a green-phosphor terminal glowing in a dark room
+   PICTURE the player's head as letter art, huge, glowing out of the black
+   COLOUR near-black green ground, pale phosphor ink, phosphor green, warning red for monsters
+   TYPE Anton (the game's title face) + Archivo
+   LAYOUT laptop: picture centred full width, title and pitch beneath; phone: picture, title, buttons */
+:root{color-scheme:dark;--bg:#050806;--bg2:#0a120c;--ink:#dcf3e1;--dim:#93ad99;--green:#6dff8f;--red:#ff3d3d;--line:#1d2b20}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h3{font-size:26px}
+p{margin:.6em 0 0}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink);max-width:36em}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .logo{font-family:Anton,Impact,sans-serif;font-size:26px;color:var(--ink);text-decoration:none;margin-right:auto;text-shadow:0 0 14px color-mix(in srgb,var(--green) 55%,transparent)}
+nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--green)}
+.hero{position:relative;text-align:center;padding-top:clamp(12px,3vw,40px)}
+.hero .art{width:min(760px,92vw);margin:0 auto;aspect-ratio:1/0.72;overflow:hidden;mask-image:radial-gradient(closest-side,#000 70%,transparent);-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;animation:flick 6s infinite steps(1)}
+.hero h1{font-size:clamp(84px,16vw,180px);color:#eaffef;text-shadow:0 0 28px color-mix(in srgb,var(--green) 60%,transparent);margin-top:-.25em}
+.hero .lead{margin:.4em auto 0}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:800;text-decoration:none;border:1px solid var(--green)}
+.btn.main{background:var(--green);color:#03140a}
+.btn.ghost{color:var(--green)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.soon{display:block;margin-top:12px;font-size:14px;color:var(--dim)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:36px}
+.mode{border-top:3px solid var(--green);padding-top:18px}
+.mode.btm{border-color:var(--red)}
+.mode p{color:var(--dim)}
+.mode b{color:var(--ink)}
+.scene{margin-top:clamp(32px,5vw,56px);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.red{background:#140405;border-block:1px solid #3a0b0e}
+.red h2{color:#ffe9e9}
+.mons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:36px}
+.mon img{aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid #3a0b0e;background:#090203}
+.mon h3{margin-top:14px;color:#fff}
+.mon p{color:#e6b9bb;font-size:15px;margin-top:4px}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split img{border-radius:8px;border:1px solid var(--line)}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.ticks li{padding-left:26px;position:relative;color:var(--dim)}
+.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:2px;background:var(--green)}
+.ticks b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:32px}
+.facts div{background:var(--bg2);padding:18px 20px}
+.facts span{display:block;font-size:14px;color:var(--dim)}
+.facts strong{font-size:19px}
+.warn{margin-top:22px;font-size:15px;color:var(--dim)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+footer .logo{font-family:Anton,Impact,sans-serif;font-size:30px;color:var(--ink);margin-right:auto}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.72}49%{opacity:1}83%{opacity:.85}84%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero .art img{animation:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.mons{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.modes,.split{grid-template-columns:minmax(0,1fr)}nav{gap:4px 16px}nav a{font-size:14px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#top">HUSH</a>
+  <a href="#modes">Modes</a>
+  <a href="#monsters">Monsters</a>
+  <a href="#camera">Camera</a>
+  <a href="#about">About</a>
+  <a href="privacy.html">Privacy</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="art"><img src="img/head-ascii.jpg" alt="The HUSH player's head drawn in glowing green letters"></div>
+  <h1>HUSH</h1>
+  <p class="lead">A multiplayer horror game where you move with your arms, and the monsters can hear you. Every shout and footstep gives you away.</p>
+  <div class="cta">
+    <a class="btn main" href="#modes">See how it plays</a>
+    <a class="btn ghost" href="#monsters">Meet the monsters</a>
+  </div>
+  <span class="soon">Coming soon to the Meta Horizon Store for Meta Quest, with PC play.</span>
+</header>
+
+<section class="band" id="modes">
+  <div class="wrap">
+    <h2>Three ways to play</h2>
+    <p class="lead">No joysticks and no teleporting. Push off the ground, climb walls and fling yourself across gaps with your own hands.</p>
+    <div class="modes">
+      <div class="mode btm">
+        <h3>Be the Monster</h3>
+        <p>Everyone votes on a map, then a mode, and the hunt begins. Play <b>one monster</b>, <b>two monsters</b>, <b>infection</b>, or <b>mimic</b>, where the monster hides as a player and changes colour mid-round. Two minutes, then the cycle starts again.</p>
+      </div>
+      <div class="mode">
+        <h3>Tag</h3>
+        <p>A dark forest walled in by a log palisade, full of hiding spots: hollow logs, caves, a cabin and treehouses. Whoever glows red is <b>IT</b>.</p>
+      </div>
+      <div class="mode">
+        <h3>Regular</h3>
+        <p>The base and the backrooms, joined up. Explore together while monsters roam on their own, listening for you.</p>
+      </div>
+    </div>
+    <div class="scene"><img src="img/scene.jpg" alt="A green player ape screams as monsters close in through red fog" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band red" id="monsters">
+  <div class="wrap">
+    <h2>They hear you</h2>
+    <p class="lead" style="color:#f2d0d2">Roaming monsters see what is in front of them, hear voices and running, search where they last heard you, and lunge when they get close. One only moves when nobody is looking at it.</p>
+    <div class="mons">
+      <div class="mon"><img src="img/smiler.jpg" alt="Smiler, a pale grey ape with a wide bloody grin" loading="lazy"><h3>Smiler</h3><p>Lanky, hunched and always grinning. Red to the claws.</p></div>
+      <div class="mon"><img src="img/hammer.jpg" alt="Hammer, a dark ape with huge round eyes holding a sledgehammer" loading="lazy"><h3>Hammer</h3><p>Big round eyes and a sledgehammer it is happy to use.</p></div>
+      <div class="mon"><img src="img/robot.jpg" alt="Robot, a blood-red ape with a skull face and a chainsaw hand" loading="lazy"><h3>Robot</h3><p>A skull face, one huge socket, and a chainsaw for a hand.</p></div>
+      <div class="mon"><img src="img/headeater.jpg" alt="Head Eater, a huge pale ape" loading="lazy"><h3>Head Eater</h3><p>The biggest of them. Mostly mouth.</p></div>
+    </div>
+    <p class="warn" style="color:#e6b9bb">Earn cogs and level up to unlock every monster, then pick one in the monster hall and play as it yourself.</p>
+  </div>
+</section>
+
+<section class="band" id="camera">
+  <div class="wrap split">
+    <img src="img/dark.jpg" alt="In a dark industrial corridor, only a player's glowing eyes and hands can be seen" loading="lazy">
+    <div>
+      <h2>Your wrist does the rest</h2>
+      <p class="lead">Raise your wrist to open the WRISTLINK, a retro wrist computer you poke with your finger.</p>
+      <ul class="ticks">
+        <li><b>Settings:</b> volume, microphone, gore and haptics.</li>
+        <li><b>Store:</b> spend your cogs on items.</li>
+        <li><b>Camera:</b> first person, third person, shoulder, selfie, orbit, tripod and top down, with field of view, smoothing and distance.</li>
+        <li><b>Shapes:</b> 16:9, 9:16 for shorts, 1:1, 4:3 and 21:9.</li>
+        <li><b>Record:</b> start and stop a video with game sound straight from your wrist, and follow any player to spectate.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Make it yours, play together</h2>
+    <p class="lead">Pick your colours at the lobby computer, start a private room with a code, and change your name. HUSH switches itself between headset and keyboard and mouse, so Quest and PC players share the same rooms. PC players get a body with legs and their own shoe colour, so they stand out in the crowd.</p>
+    <div class="facts">
+      <div><span>Players</span><strong>Online multiplayer</strong></div>
+      <div><span>Platforms</span><strong>Meta Quest, PC</strong></div>
+      <div><span>Play space</span><strong>Standing, roomscale</strong></div>
+      <div><span>Voice</span><strong>In-game voice chat</strong></div>
+    </div>
+    <p class="warn">Content warning: horror themes, jump scares and cartoon gore. Gore can be switched off at any time on your WRISTLINK. Recommended for ages 13 and up.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="logo">HUSH</span>
+    <span>Made by HUSHco, Australia</span>
+    <a href="privacy.html">Privacy policy</a>
+    <span>Contact: <a href="mailto:hushco.privacypolicy@gmail.com">hushco.privacypolicy@gmail.com</a></span>
+    <span>&copy; 2026 HUSHco</span>
+  </div>
+</footer>
+</body>
+</html>
